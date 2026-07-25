@@ -1,0 +1,343 @@
+@import "tailwindcss";
+
+/* Tailwind v4 follows prefers-color-scheme by default. We drive the theme
+   from a class on <html> instead, so the variant has to be declared. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+
+  --bg: #fdf3e7;
+  --bg-subtle: #f7ead9;
+
+  /* Surfaces are the ink colour at low alpha rather than fixed greys, so
+     cards sit *in* the background instead of on top of it. */
+  --surface: rgb(28 24 20 / 0.045);
+  --surface-hover: rgb(28 24 20 / 0.075);
+  --surface-raised: #fffaf2;
+
+  --ink: #1c1814;
+  --ink-muted: rgb(28 24 20 / 0.62);
+  --ink-faint: rgb(28 24 20 / 0.4);
+
+  --line: rgb(28 24 20 / 0.1);
+  --line-strong: rgb(28 24 20 / 0.2);
+
+  /* Primary action is the ink itself - monochrome, no brand colour. */
+  --solid: #1c1814;
+  --solid-ink: #fdf3e7;
+
+  --warm: #d9542b;
+  --success: #15803d;
+  --success-soft: rgb(21 128 61 / 0.12);
+  --info: #2563eb;
+  --info-soft: rgb(37 99 235 / 0.12);
+  --warm-soft: rgb(217 84 43 / 0.12);
+
+  --halo-a: rgb(28 24 20 / 0.06);
+  --halo-b: rgb(217 84 43 / 0.1);
+  --grain-opacity: 0.03;
+  --shadow-pill: 0 10px 30px -12px rgb(28 24 20 / 0.5);
+}
+
+.dark {
+  color-scheme: dark;
+
+  --bg: #0a0a0a;
+  --bg-subtle: #101010;
+
+  --surface: rgb(255 255 255 / 0.055);
+  --surface-hover: rgb(255 255 255 / 0.09);
+  --surface-raised: #161616;
+
+  --ink: #fafafa;
+  --ink-muted: rgb(250 250 250 / 0.58);
+  --ink-faint: rgb(250 250 250 / 0.36);
+
+  --line: rgb(255 255 255 / 0.09);
+  --line-strong: rgb(255 255 255 / 0.18);
+
+  --solid: #fafafa;
+  --solid-ink: #0a0a0a;
+
+  --warm: #ff7a4d;
+  --success: #4ade80;
+  --success-soft: rgb(74 222 128 / 0.14);
+  --info: #6ea8ff;
+  --info-soft: rgb(110 168 255 / 0.16);
+  --warm-soft: rgb(255 122 77 / 0.14);
+
+  --halo-a: rgb(255 255 255 / 0.05);
+  --halo-b: rgb(255 122 77 / 0.07);
+  --grain-opacity: 0.045;
+  --shadow-pill: 0 10px 34px -12px rgb(0 0 0 / 0.9);
+}
+
+/* `inline` keeps the raw var() in the generated utility so that redefining
+   the variables under .dark actually re-resolves them at use time. */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-bg-subtle: var(--bg-subtle);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-raised: var(--surface-raised);
+
+  --color-ink: var(--ink);
+  --color-ink-muted: var(--ink-muted);
+  --color-ink-faint: var(--ink-faint);
+
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+
+  --color-solid: var(--solid);
+  --color-solid-ink: var(--solid-ink);
+
+  /* Monochrome by design: the "accent" is simply the ink. Kept as named
+     tokens so components can express intent without introducing a hue. */
+  --color-accent: var(--solid);
+  --color-accent-ink: var(--solid-ink);
+  --color-accent-soft: var(--surface);
+
+  --color-warm: var(--warm);
+  --color-warm-soft: var(--warm-soft);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+
+  /* One family, used at every size. */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-in-out-quart: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@layer base {
+  * {
+    border-color: var(--line);
+  }
+
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+    /* Clears the fixed header when jumping to an anchor. */
+    scroll-padding-top: 96px;
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+    font-synthesis-weight: none;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background-color: var(--ink);
+    color: var(--bg);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* Big, simple, tight - the Apple/Klack signature. */
+  h1,
+  h2,
+  h3 {
+    font-weight: 700;
+    letter-spacing: -0.045em;
+    text-wrap: balance;
+  }
+
+  h1 {
+    letter-spacing: -0.055em;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Fine film grain over the whole page - gives the flat background depth. */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+
+  /* Konami-code reward: reveal the boxes the layout is actually made of. */
+  .blueprint * {
+    outline: 1px solid color-mix(in oklab, var(--ink) 35%, transparent);
+    outline-offset: -1px;
+  }
+
+  /* Hairline rules that read correctly in both themes. */
+  .rule {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      var(--line-strong) 12%,
+      var(--line-strong) 88%,
+      transparent
+    );
+  }
+
+  /* Horizontal scrollers hide their bar; progress is shown separately. */
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* README rendered by GitHub, restyled with the site's tokens. */
+.readme {
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+/* The API returns a bare fragment, while the web view wraps it in
+   <article class="markdown-body">; the flow spacing covers both. */
+.readme > * + *,
+.readme .markdown-body > * + * {
+  margin-top: 1rem;
+}
+/* Block elements carry their own gap: GitHub nests code in wrapper divs, so
+   sibling selectors on the root are not reliable. */
+.readme :is(pre, table, blockquote, .highlight, .snippet-clipboard-content) {
+  margin-top: 1rem;
+}
+.readme :is(.highlight, .snippet-clipboard-content) > pre {
+  margin-top: 0;
+}
+.readme > :first-child {
+  margin-top: 0;
+}
+.readme h1,
+.readme h2,
+.readme h3,
+.readme h4 {
+  color: var(--ink);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+}
+.readme h1 {
+  font-size: 1.25rem;
+}
+.readme h2 {
+  font-size: 1.15rem;
+  margin-top: 2rem;
+}
+.readme h3 {
+  font-size: 1rem;
+  margin-top: 1.5rem;
+}
+.readme > :first-child,
+.readme .markdown-body > :first-child,
+.readme .markdown-body > :first-child > * {
+  margin-top: 0;
+}
+.readme strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+.readme a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--line-strong);
+}
+.readme ul,
+.readme ol {
+  padding-left: 1.4rem;
+}
+.readme ul {
+  list-style: disc;
+}
+.readme ol {
+  list-style: decimal;
+}
+.readme li + li {
+  margin-top: 0.25rem;
+}
+.readme hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+.readme img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 14px;
+}
+.readme code {
+  background: var(--surface);
+  border-radius: 6px;
+  padding: 0.1em 0.35em;
+  font-size: 0.88em;
+}
+.readme pre {
+  background: var(--surface);
+  border-radius: 14px;
+  padding: 1rem;
+  overflow-x: auto;
+  font-size: 0.82rem;
+  line-height: 1.55;
+}
+.readme pre code {
+  background: none;
+  padding: 0;
+}
+.readme blockquote {
+  border-left: 3px solid var(--line-strong);
+  padding-left: 1rem;
+}
+.readme table {
+  display: block;
+  overflow-x: auto;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+.readme th,
+.readme td {
+  border: 1px solid var(--line);
+  padding: 0.4rem 0.75rem;
+  /* The container's `anywhere` wrapping shrinks the column min-content to one
+     letter; cells break at word boundaries instead. */
+  overflow-wrap: normal;
+}
+.readme th {
+  white-space: nowrap;
+  color: var(--ink);
+  background: var(--surface);
+  text-align: left;
+}
+
+/* The one place animation is not negotiable: honour the OS setting. */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
