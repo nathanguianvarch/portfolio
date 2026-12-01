@@ -4,14 +4,9 @@ export const site = {
   role: "Software Engineer",
   url: "https://nathanguianvarch.fr",
 
-  // NOTE: the current site shows jonathan.m.s.s@gmail.com, which doesn't match
-  // the address on your git commits. Using the one that matches your name -
-  // tell me if the other is the one you actually want published.
   email: "nathanguianvarch@gmail.com",
 
   socials: {
-    // The live site's /github redirect points at "nathanguianvrch" (missing an
-    // "a") and 404s. This is the account that exists.
     github: "https://github.com/nathanguianvarch",
     linkedin: "https://www.linkedin.com/in/nathanguianvarch",
   },

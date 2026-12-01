@@ -167,9 +167,6 @@ export const career: CareerEntry[] = [
     logo: "/images/logos/arkea.png",
     logoTone: "dark",
     current: true,
-    // TODO(nathan): still no information on what you actually do here.
-    bullets: ["→ Nathan: send me your missions and I'll write this properly"],
-    needsReview: true,
   },
 ];
 
