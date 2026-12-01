@@ -78,7 +78,7 @@ export function Contact() {
                   transition={{ duration: 0.5, ease: ease.outExpo }}
                   className="flex flex-col items-start gap-3 py-4"
                 >
-                  <span className="bg-solid text-solid-ink grid size-11 place-items-center rounded-[16px]">
+                  <span className="bg-solid text-solid-ink grid size-11 place-items-center rounded-2xl">
                     <Check size={20} />
                   </span>
                   <h3 className="text-2xl font-bold tracking-tight">
@@ -232,7 +232,7 @@ function Field({
   error?: string;
 }) {
   const shared = cn(
-    "bg-bg placeholder:text-ink-faint w-full rounded-[16px] px-4 py-3.5 text-[15px] outline-none transition-shadow focus:ring-2",
+    "bg-bg placeholder:text-ink-faint w-full rounded-2xl px-4 py-3.5 text-[15px] outline-none transition-shadow focus:ring-2",
     error ? "ring-warm/60 focus:ring-warm ring-2" : "focus:ring-ink/25",
   );
 

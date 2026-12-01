@@ -2,9 +2,7 @@
 
 import { Magnetic } from "@/components/motion/magnetic";
 import { site } from "@/data/site";
-import { useIsClient } from "@/lib/use-is-client";
 import { ArrowUp } from "lucide-react";
-import { useEffect, useState } from "react";
 
 export function Footer() {
   return (
@@ -37,24 +35,4 @@ export function Footer() {
       </div>
     </footer>
   );
-}
-
-function useLocalTime() {
-  const isClient = useIsClient();
-  const [, tick] = useState(0);
-
-  // Re-render on a timer. setState lives in the interval callback, not in the
-  // effect body, so it doesn't cascade.
-  useEffect(() => {
-    const id = setInterval(() => tick((n) => n + 1), 30_000);
-    return () => clearInterval(id);
-  }, []);
-
-  // Placeholder until hydrated, so server and client markup agree.
-  if (!isClient) return "--:--";
-
-  return new Intl.DateTimeFormat("en-GB", {
-    hour: "2-digit",
-    minute: "2-digit",
-  }).format(new Date());
 }

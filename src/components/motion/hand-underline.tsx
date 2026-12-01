@@ -26,7 +26,7 @@ export function HandUnderline({
     <span className={cn("relative inline-block whitespace-nowrap", className)}>
       {children}
       <svg
-        className="absolute -bottom-[0.12em] left-0 h-[0.28em] w-full overflow-visible"
+        className="absolute bottom-[-0.12em] left-0 h-[0.28em] w-full overflow-visible"
         viewBox="0 0 200 12"
         preserveAspectRatio="none"
         fill="none"

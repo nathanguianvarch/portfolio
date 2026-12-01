@@ -97,12 +97,12 @@ function Card({
           {project.selfHosted || project.status ? (
             <div className="flex flex-wrap items-center gap-1.5">
               {project.selfHosted ? (
-                <span className="bg-success-soft text-success rounded-[8px] px-2 py-0.5 font-medium">
+                <span className="bg-success-soft text-success rounded-lg px-2 py-0.5 font-medium">
                   Self hosted
                 </span>
               ) : null}
               {project.status ? (
-                <span className="bg-warm-soft text-warm rounded-[8px] px-2 py-0.5 font-medium">
+                <span className="bg-warm-soft text-warm rounded-lg px-2 py-0.5 font-medium">
                   {project.status}
                 </span>
               ) : null}
@@ -120,7 +120,7 @@ function Card({
           </button>
         </h3>
 
-        <p className="text-ink-muted text-[14px] leading-snug">
+        <p className="text-ink-muted text-sm/snug ">
           {project.tagline}
         </p>
 
@@ -128,7 +128,7 @@ function Card({
           {project.stack.slice(0, 4).map((tech) => (
             <li
               key={tech}
-              className="bg-ink/[0.06] text-ink-muted dark:bg-ink/10 flex items-center gap-1.5 rounded-[10px] px-2.5 py-1 text-[11px] font-medium"
+              className="bg-ink/6 text-ink-muted dark:bg-ink/10 flex items-center gap-1.5 rounded-[10px] px-2.5 py-1 text-[11px] font-medium"
             >
               <StackIcon tech={tech} className="size-3" />
               {tech}

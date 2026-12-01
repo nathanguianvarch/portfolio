@@ -45,7 +45,7 @@ export function Header() {
         className="fixed inset-x-0 top-0 z-50 flex justify-center px-4 pt-4 sm:px-6"
       >
         <nav
-          className="relative isolate flex w-full max-w-5xl items-center justify-between gap-4 rounded-[24px] px-3 py-2 sm:px-3.5"
+          className="relative isolate flex w-full max-w-5xl items-center justify-between gap-4 rounded-3xl px-3 py-2 sm:px-3.5"
         >
           <LiquidGlass visible={condensed} radius={24} />
           <a href="#top" className="flex items-center gap-2.5 pl-0.5">

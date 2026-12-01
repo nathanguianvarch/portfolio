@@ -65,7 +65,7 @@ export function ProjectOverlay({
   }, [onClose]);
 
   return (
-    <div className="fixed inset-0 z-[200] flex items-start justify-center overflow-y-auto overscroll-contain p-4 sm:p-6">
+    <div className="fixed inset-0 z-200 flex items-start justify-center overflow-y-auto overscroll-contain p-4 sm:p-6">
       <motion.div
         className="bg-bg/80 fixed inset-0 backdrop-blur-md"
         initial={reduced ? false : { opacity: 0 }}
@@ -117,12 +117,12 @@ export function ProjectOverlay({
               {project.selfHosted || project.status ? (
                 <div className="flex flex-wrap items-center gap-1.5">
                   {project.selfHosted ? (
-                    <span className="bg-success-soft text-success rounded-[8px] px-2 py-0.5 font-medium">
+                    <span className="bg-success-soft text-success rounded-lg px-2 py-0.5 font-medium">
                       Self hosted
                     </span>
                   ) : null}
                   {project.status ? (
-                    <span className="bg-warm-soft text-warm rounded-[8px] px-2 py-0.5 font-medium">
+                    <span className="bg-warm-soft text-warm rounded-lg px-2 py-0.5 font-medium">
                       {project.status}
                     </span>
                   ) : null}
@@ -137,7 +137,7 @@ export function ProjectOverlay({
               {project.name}
             </h3>
 
-            <p className="text-ink-muted text-lg leading-snug">
+            <p className="text-ink-muted text-lg/snug ">
               {project.tagline}
             </p>
           </div>

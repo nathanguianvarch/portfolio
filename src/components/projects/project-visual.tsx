@@ -19,14 +19,14 @@ export function ProjectVisual({
     return (
       <div
         className={cn(
-          "bg-bg-subtle relative flex h-full w-full flex-col justify-between overflow-hidden p-6",
+          "bg-bg-subtle relative flex size-full  flex-col justify-between overflow-hidden p-6",
           className,
         )}
       >
         <span className="text-ink-faint font-mono text-[12px]">
           {project.stack[0]}
         </span>
-        <span className="text-ink/[0.08] font-display text-[clamp(2.5rem,7vw,4rem)] leading-[0.95] font-bold tracking-tight">
+        <span className="text-ink/8 font-display text-[clamp(2.5rem,7vw,4rem)] leading-[0.95] font-bold tracking-tight">
           {project.name}
         </span>
       </div>
@@ -49,7 +49,7 @@ export function ProjectVisual({
   );
 
   return (
-    <div className={cn("relative h-full w-full overflow-hidden", className)}>
+    <div className={cn("relative size-full  overflow-hidden", className)}>
       {project.imageDark ? (
         <>
           {shot(project.image, "dark:hidden")}

@@ -100,7 +100,7 @@ export function Career() {
             "flex flex-col overflow-hidden",
             // pt clears the fixed header; pb leaves room for the progress bar.
             pinned
-              ? "sticky top-0 h-[100svh] pt-24 pb-8 [@media(max-height:700px)]:pt-[84px] [@media(max-height:700px)]:pb-5"
+              ? "sticky top-0 h-svh pt-24 pb-8 [@media(max-height:700px)]:pt-21 [@media(max-height:700px)]:pb-5"
               : "",
           )}
         >
@@ -128,7 +128,7 @@ export function Career() {
                 {/* The spine itself, running the full length of the track. */}
                 <span
                   aria-hidden
-                  className="bg-line-strong absolute top-1/2 right-0 left-0 h-px"
+                  className="bg-line-strong absolute top-1/2 inset-x-0  h-px"
                 />
 
                 {career.map((entry) => (
@@ -169,12 +169,12 @@ function Item({ entry, pinned }: { entry: CareerEntry; pinned: boolean }) {
   return (
     <article
       className={cn(
-        "relative grid w-[300px] shrink-0 grid-rows-[1fr_0px_1fr] sm:w-[340px]",
+        "relative grid w-75 shrink-0 grid-rows-[1fr_0px_1fr] sm:w-85",
         !pinned && "snap-center",
       )}
     >
       {/* Top half: school card, or spacer keeping the line centred. */}
-      <div className="flex min-h-[190px] items-end justify-center pb-6 [@media(max-height:700px)]:pb-4">
+      <div className="flex min-h-47.5 items-end justify-center pb-6 [@media(max-height:700px)]:pb-4">
         {isSchool ? <Card entry={entry} /> : null}
       </div>
 
@@ -198,7 +198,7 @@ function Item({ entry, pinned }: { entry: CareerEntry; pinned: boolean }) {
       </div>
 
       {/* Bottom half: work card. */}
-      <div className="flex min-h-[190px] items-start justify-center pt-6 [@media(max-height:700px)]:pt-4">
+      <div className="flex min-h-47.5 items-start justify-center pt-6 [@media(max-height:700px)]:pt-4">
         {isSchool ? null : <Card entry={entry} />}
       </div>
     </article>

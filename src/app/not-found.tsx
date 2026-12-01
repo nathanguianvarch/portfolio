@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <main className="relative flex min-h-[100svh] flex-col items-center justify-center gap-8 overflow-hidden px-6 text-center">
+    <main className="relative flex min-h-svh flex-col items-center justify-center gap-8 overflow-hidden px-6 text-center">
       <NotFoundArt />
 
       <div className="relative z-10 flex flex-col items-center gap-4">

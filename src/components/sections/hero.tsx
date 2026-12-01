@@ -1,12 +1,12 @@
 "use client";
 
-import Image from "next/image";
-import { ArrowDown, Download } from "lucide-react";
-import { site } from "@/data/site";
-import { parseEmphasis } from "@/lib/copy";
 import { Entry } from "@/components/motion/entry";
 import { TextReveal } from "@/components/motion/text-reveal";
 import { ButtonChip, ButtonLink } from "@/components/ui/button";
+import { site } from "@/data/site";
+import { parseEmphasis } from "@/lib/copy";
+import { ArrowDown, Download } from "lucide-react";
+import Image from "next/image";
 
 export function Hero({ projectCount }: { projectCount: number }) {
   const tagline = parseEmphasis(site.hero.tagline);
@@ -14,7 +14,7 @@ export function Hero({ projectCount }: { projectCount: number }) {
   return (
     <section
       id="top"
-      className="relative flex min-h-[100svh] flex-col justify-center overflow-hidden px-6 pt-32 pb-24"
+      className="relative flex min-h-svh flex-col justify-center overflow-hidden px-6 pt-32 pb-24"
     >
       <Halo />
 
@@ -68,7 +68,7 @@ export function Hero({ projectCount }: { projectCount: number }) {
           delay={0.5}
           y={26}
           duration={1}
-          className="order-first mx-auto w-full max-w-[300px] lg:order-none lg:max-w-none"
+          className="order-first mx-auto w-full max-w-75 lg:order-0 lg:max-w-none"
         >
           <div className="bg-surface relative aspect-square w-full overflow-hidden rounded-full">
             <Image
@@ -82,7 +82,7 @@ export function Hero({ projectCount }: { projectCount: number }) {
             {/* Sinks the photo into the page instead of pasting it on top. */}
             <div
               aria-hidden
-              className="from-bg pointer-events-none absolute inset-0 bg-gradient-to-t via-transparent to-transparent opacity-40"
+              className="from-bg pointer-events-none absolute inset-0 bg-linear-to-t via-transparent to-transparent opacity-40"
             />
           </div>
         </Entry>
@@ -90,8 +90,8 @@ export function Hero({ projectCount }: { projectCount: number }) {
 
       <Entry
         as="a"
-        href="#work"
-        aria-label="Scroll to work"
+        href="#about"
+        aria-label="Scroll to about"
         y={0}
         delay={1.6}
         duration={1}
@@ -111,11 +111,11 @@ function Halo() {
       className="pointer-events-none absolute inset-0 overflow-hidden"
     >
       <div
-        className="absolute top-[-30%] left-1/2 size-[70vw] max-w-[860px] -translate-x-1/2 rounded-full blur-[140px]"
+        className="absolute top-[-30%] left-1/2 size-[70vw] max-w-215 -translate-x-1/2 rounded-full blur-[140px]"
         style={{ background: "var(--halo-a)" }}
       />
       <div
-        className="absolute right-[-16%] bottom-[-20%] size-[42vw] max-w-[520px] rounded-full blur-[150px]"
+        className="absolute right-[-16%] bottom-[-20%] size-[42vw] max-w-130 rounded-full blur-[150px]"
         style={{ background: "var(--halo-b)" }}
       />
     </div>

@@ -109,7 +109,7 @@ export function Chip({
   return (
     <span
       className={cn(
-        "bg-surface text-ink-muted inline-flex items-center gap-1.5 rounded-[12px] px-3 py-1.5 text-[12px] font-medium",
+        "bg-surface text-ink-muted inline-flex items-center gap-1.5 rounded-xl px-3 py-1.5 text-[12px] font-medium",
         className,
       )}
     >

@@ -36,7 +36,7 @@ export function Parallax({
 
   return (
     <div ref={ref} className={cn(className)}>
-      <motion.div style={{ y }} className="h-full w-full">
+      <motion.div style={{ y }} className="size-full ">
         {children}
       </motion.div>
     </div>
